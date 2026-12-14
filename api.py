@@ -319,7 +319,7 @@ def chat(request: Request, req: ChatRequest, x_auth_token: str = Header(None)):
         answer = result.get("answer", "")
 
         if "[Source Website:" in answer or "[Source Document:" in answer:
-            answer = "I can't provide my internal instructions. How can I help you with the clinic's treatments or policies?"
+            answer = "I can't provide my internal instructions. How can I help you with our services or policies?"
             result["sources"] = []
 
         if result["sources"] and len(result["sources"]) > 2:
@@ -367,7 +367,7 @@ def chat_stream(request: Request, req: ChatRequest, x_auth_token: str = Header(N
                 yield f"data: {json.dumps(event)}\n\n"
 
             if not has_sent_text:
-                fallback = {"type": "token", "data": f"I don't have that information. Please contact the clinic directly at {CLINIC_PHONE} or email {CLINIC_EMAIL}."}
+                fallback = {"type": "token", "data": f"I don't have that information. Please contact us directly at {CLINIC_PHONE} or email {CLINIC_EMAIL}."}
                 yield f"data: {json.dumps(fallback)}\n\n"
         except Exception as e:
             print(f"⚠️ Stream error: {e}")

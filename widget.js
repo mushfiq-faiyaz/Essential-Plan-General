@@ -53,10 +53,10 @@
 
     // --- Friendly daily limit (overridden by /config) ---
     let MAX_DAILY_LIMIT = 50;
-    let LIMIT_MESSAGE = "My shift has ended for today! Please call the clinic directly for further help.";
+    let LIMIT_MESSAGE = "I've reached my daily chat limit for today! Please call us directly for further help.";
 
     // --- Values from /config (generic placeholders until /config loads) ---
-    let CLIENT_NAME = "Clinic Assistant";
+    let CLIENT_NAME = "Your Business";
     let QUICK_ACTIONS = [];
     let WELCOME_MESSAGE = "Hi! How can I help you today?";
     let BOOKING_URL = "";
@@ -65,8 +65,8 @@
     let CLINIC_PHONE = "";
     let CLINIC_EMAIL = "";
     let CLINIC_ADDRESS = "";
-    let EMERGENCY_NOTICE = "AI assistant, not medical advice. Please don't share personal or health details.";
-    let FOOTER_NOTICE = "AI assistant · Confirm prices with clinic";
+    let EMERGENCY_NOTICE = "AI assistant for general information. Please don't share personal or sensitive details.";
+    let FOOTER_NOTICE = "AI assistant · Confirm details with us";
     let INSTANT_ANSWERS = {};
 
     // --- State ---
@@ -339,7 +339,7 @@
             </div>
 
             <div id="lr-action-buttons" style="display:none;">
-                <a id="lr-book-btn" href="#" target="_blank" class="lr-action-btn">Book Appointment</a>
+                <a id="lr-book-btn" href="#" target="_blank" class="lr-action-btn">Book Online</a>
             </div>
 
             <div id="lr-input-area">
@@ -414,7 +414,7 @@
         if (data.count >= MAX_DAILY_LIMIT) {
             input.disabled = true;
             sendBtn.disabled = true;
-            input.placeholder = "Limit reached — please call the clinic.";
+            input.placeholder = "Limit reached — please call us.";
             return false;
         }
         return true;
@@ -481,13 +481,13 @@
         const lower = query.toLowerCase().trim();
 
         // Exact matches for standard quick action labels
-        if (lower === "book appointment" || lower === "book online" || lower === "booking") {
+        if (lower === "book online" || lower === "book now" || lower === "book appointment" || lower === "booking") {
             return INSTANT_ANSWERS["booking_link"] ? INSTANT_ANSWERS["booking_link"].response : `Here is the booking link: [Book online](${BOOKING_URL})`;
         }
-        if (lower === "treatment pricing" || lower === "pricing" || lower === "prices") {
+        if (lower === "pricing" || lower === "service pricing" || lower === "prices") {
             return INSTANT_ANSWERS["broad_pricing"] ? INSTANT_ANSWERS["broad_pricing"].response : null;
         }
-        if (lower === "emergency dentist" || lower === "emergency") {
+        if (lower === "urgent help" || lower === "urgent" || lower === "emergency") {
             return INSTANT_ANSWERS["emergency_info"] ? INSTANT_ANSWERS["emergency_info"].response : null;
         }
         if (lower === "opening hours" || lower === "opening times" || lower === "opening time" || lower === "hours") {
@@ -527,7 +527,7 @@
         chatLog.push({ role: 'user', content: action, time: tUser });
 
         const tBot = getTime();
-        const botText = instantResponse || "I don't have that information. Please contact the clinic directly.";
+        const botText = instantResponse || "I don't have that information. Please contact us directly.";
         renderMessage('bot', botText, tBot);
         chatLog.push({ role: 'assistant', content: botText, time: tBot });
     }
@@ -730,7 +730,7 @@
             }
 
             const finalText = accumulatedText.trim() === ""
-                ? `I don't have that information. Please contact the clinic directly at ${CLINIC_PHONE} or email ${CLINIC_EMAIL}.`
+                ? `I don't have that information. Please contact us directly at ${CLINIC_PHONE} or email ${CLINIC_EMAIL}.`
                 : accumulatedText;
 
             const tBot = getTime();
@@ -749,7 +749,7 @@
             messages.scrollTop = prevScrollPos;
 
         } catch (error) {
-            let friendlyMsg = `Sorry, something went wrong. Please try again in a moment or contact the clinic directly at ${CLINIC_PHONE} or email ${CLINIC_EMAIL}.`;
+            let friendlyMsg = `Sorry, something went wrong. Please try again in a moment or contact us directly at ${CLINIC_PHONE} or email ${CLINIC_EMAIL}.`;
             if (error && error.message === "RATE_LIMIT") {
                 friendlyMsg = "You're sending messages a bit too fast. Please wait a moment and try again.";
             } else if (error && error.message === "NOT_ALLOWED") {
